@@ -245,12 +245,18 @@ Therefore $k$ is really the answer.
 Now let us assume that $n$ is not divisible by $k$.
 We show that this implies that the length of the answer is $n$.
 We prove it by contradiction.
-Assuming there exists an answer, and the compression has length $p$ ($p$ divides $n$).
+Assuming there exists an answer, and the compression has length $p$ ($p$ divides $n$ and $p < n$, so $2p \leq n$).
 Then the last value of the prefix function has to be greater than $n - p$, i.e. the suffix will partially cover the first block.
-Now consider the second block of the string.
-Since the prefix is equal with the suffix, and both the prefix and the suffix cover this block and their displacement relative to each other $k$ does not divide the block length $p$ (otherwise $k$ divides $n$), then all the characters of the block have to be identical.
-But then the string consists of only one character repeated over and over, hence we can compress it to a string of size $1$, which gives $k = 1$, and $k$ divides $n$.
-Contradiction.
+Now consider the first block of the string.
+Since $k < p$, for $0 \leq i < p$ we have $i + k < 2p \leq n$.
+Since the prefix of length $n - k$ is equal with the suffix, $s_i = s_{i + k}$, and since all blocks are equal, $s_{i + k} = s_{(i + k) \bmod p}$.
+Let $d = \gcd(k, p)$.
+Stepping by $k$ modulo $p$ from position $i$ reaches every position of the block that is congruent to $i$ modulo $d$, so all these positions hold the same character.
+Hence the block, and with it the whole string, consists of its first $d$ characters repeated over and over.
+Since $k$ does not divide $p$ (otherwise $k$ divides $n$), we have $d < k$.
+But then the prefix and the suffix of length $n - d$ are equal, so $\pi[n - 1] \geq n - d > n - k$, which contradicts the definition of $k$.
+
+For example, for $n = 8$, $p = 4$ and $k = 3$ we get $d = 1$, so all characters are equal:
 
 $$\overbrace{s_0 ~ s_1 ~ s_2 ~ s_3}^p ~ \overbrace{s_4 ~ s_5 ~ s_6 ~ s_7}^p$$
 
